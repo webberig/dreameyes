@@ -1,6 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {Dialog} from "@angular/cdk/dialog";
-import {SoundcloudDialogComponent} from "../../components/soundcloud-dialog/soundcloud-dialog.component";
+import {SoundcloudDialogComponent, SoundcloudDialogData} from "../../components/soundcloud-dialog/soundcloud-dialog.component";
+import {findRelease} from "../../data/releases";
 
 @Component({
   selector: 'app-album',
@@ -13,8 +14,9 @@ export class AlbumComponent {
   dialog = inject(Dialog);
 
   openAlbum(albumId: string) {
-    this.dialog.open(SoundcloudDialogComponent, {
-      data: {albumId}
+    const release = findRelease(albumId);
+    this.dialog.open<unknown, SoundcloudDialogData>(SoundcloudDialogComponent, {
+      data: {title: release.playerTitle, soundcloudUrl: release.soundcloudUrl}
     });
   }
 }

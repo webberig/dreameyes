@@ -76,6 +76,22 @@
   }
 }
 
+.hero_news {
+  @include pill($pink);
+  margin-bottom: clamp(20px, 3vw, 32px);
+  padding: 8px 18px;
+  font-family: $title-font;
+  font-weight: 400;
+  font-size: clamp(14px, 1.4vw, 17px);
+  letter-spacing: 0.04em;
+  color: $cream;
+
+  &:hover {
+    background: $amber;
+    color: $ink;
+  }
+}
+
 .hero_cta {
   margin-top: clamp(26px, 3.5vw, 40px);
   display: inline-block;

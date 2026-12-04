@@ -1,0 +1,85 @@
+@use "../../theme/variables" as *;
+
+:host {
+  display: block;
+  background: $cream;
+  @include section-padding;
+}
+
+.band {
+  @include section-inner;
+  scroll-margin-top: 60px;
+
+  h2 {
+    @include outlined-title(clamp(2px, 0.3vw, 4px));
+    margin: 0 0 clamp(28px, 4vw, 46px);
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1;
+    color: $green;
+  }
+}
+
+.band_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(20px, 2.5vw, 30px);
+  align-items: start;
+}
+
+.band_card {
+  border: 4px solid $ink;
+  border-radius: 28px;
+  padding: clamp(20px, 2.4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+}
+
+.band_card-teal {
+  background: $teal;
+  .band_name { color: $cream; }
+  .band_role { color: #0a4750; }
+}
+
+.band_card-amber {
+  background: $amber;
+  .band_role { color: #7a4b00; }
+}
+
+.band_card-green {
+  background: $green;
+  .band_name { color: $cream; }
+  .band_role { color: #17400f; }
+  p { color: #16330c; }
+}
+
+.band_photo {
+  align-self: center;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid $ink;
+}
+
+.band_photo-sven {
+  object-position: 50% 18%;
+}
+
+.band_name {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.1;
+}
+
+.band_role {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 5px;
+}

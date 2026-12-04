@@ -1,18 +1,69 @@
+@use "../../theme/variables" as *;
+
 :host {
-  padding: 10rem 0;
-  text-align: center;
   display: block;
-  background-color: #643b1f;
-  color: #FFFFFF99
 }
-a {
-    color: #FFFFFFFF;
-    text-decoration: none;
+
+.contact {
+  background: $orange;
+  border-top: 4px solid $ink;
+  text-align: center;
+  padding: clamp(56px, 9vw, 110px) clamp(20px, 5vw, 48px);
+  scroll-margin-top: 60px;
+
+  h2 {
+    @include outlined-title(clamp(2px, 0.35vw, 5px));
+    margin: 0 0 clamp(22px, 3vw, 34px);
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.02;
+    color: $cream;
+  }
+}
+
+.contact_mail {
+  @include pill;
+  border-width: 4px;
+  font-size: clamp(16px, 1.7vw, 20px);
+  padding: 15px clamp(24px, 3vw, 34px);
+
   &:hover {
-    text-decoration: underline;
-    color: #FFFFFF66;
+    background: $amber;
+    color: $ink;
   }
-  &:active {
-    color: #FFFFFF33;
+}
+
+.contact_social {
+  margin-top: clamp(24px, 3vw, 34px);
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  a {
+    @include pill;
+    gap: 10px;
+    font-size: 14px;
+    padding: 10px 20px;
+
+    &:hover {
+      background: $amber;
+      color: $ink;
+    }
   }
+
+  img {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.footer {
+  background: $ink;
+  color: rgba(255, 246, 227, 0.5);
+  text-align: center;
+  padding: 22px clamp(20px, 5vw, 48px) 28px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }

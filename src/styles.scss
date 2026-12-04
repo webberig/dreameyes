@@ -6,37 +6,40 @@
 @include cdk.a11y-visually-hidden();
 
 html {
-  background: rgba(88,81,122,1);
+  background: $cream;
+  scroll-behavior: smooth;
 }
 
 html, body {
   margin: 0;
   padding: 0;
-  font-family: 'Lato', sans-serif;
+  color: $ink;
+  font-family: $body-font;
+  -webkit-font-smoothing: antialiased;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+body {
+  overflow-x: hidden;
 }
 
-h2, h3 {
+a {
+  color: $orange;
+  text-decoration: none;
+
+  &:hover {
+    color: $pink;
+  }
+}
+
+h1, h2, h3 {
   font-family: $title-font;
-  margin: 0 0 1rem;
-}
-h2 {
-  font-size: 4em;
-  text-align: center;
-}
-h3 {
-  font-size: 2em;
-
+  font-weight: 400;
+  margin: 0;
 }
 
 .cdk-dialog-container {
   outline: none;
 }
 .cdk-overlay-dark-backdrop {
-  background: rgba(0, 0, 0, .60);
+  background: rgba(23, 20, 15, .75);
 }

@@ -1,10 +1,51 @@
-<h2>Music</h2>
-<div class="container">
-  <ul class="albums">
-    <li class="album">
-      <app-album></app-album>
+<section id="music" class="music">
+  <h2 appReveal class="music_title">The Music</h2>
 
-    </li>
-  </ul>
-</div>
+  <div appReveal class="music_album-head">
+    <h3>Cupid's bow</h3>
+    <div class="music_eyebrow">Album · {{ tracks.length }} tracks</div>
+  </div>
 
+  <div class="music_grid">
+    <div appReveal class="music_col">
+      <div class="music_cover">
+        <img src="/img/coverart/cupids-bow.jpg" width="500" height="500" alt="Cupid's bow album cover">
+      </div>
+
+      <div>
+        <div class="music_label">Listen on</div>
+        <button type="button" class="music_play" (click)="openPlayer()">
+          <span class="music_play-icon">▶</span>
+          <span>Listen now</span>
+        </button>
+        <div class="music_links">
+          @for (link of links; track link.name) {
+            <a [href]="link.url" target="_blank" rel="noopener">
+              <span class="music_link-icon"><img [src]="link.icon" alt=""></span>
+              <span>{{ link.name }}</span>
+            </a>
+          }
+        </div>
+      </div>
+
+      <div class="music_teaser">
+        <div class="music_teaser-title">More on the way</div>
+        <div class="music_teaser-text">New EPs are being finished right now.</div>
+      </div>
+    </div>
+
+    <div appReveal class="music_col">
+      <div class="music_tracklist">
+        <div class="music_tracklist-head">TRACKLIST</div>
+        <ol>
+          @for (t of tracks; track t.no) {
+            <li>
+              <span class="music_track-no">{{ t.no }}</span>
+              <span class="music_track-title">{{ t.title }}</span>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

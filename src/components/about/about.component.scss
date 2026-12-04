@@ -1,71 +1,58 @@
+@use "../../theme/variables" as *;
+
 :host {
   display: block;
-  color: white;
-  padding: 2rem 0;
-  background: url("/img/about_bg.jpg") no-repeat center center;
-  background-size: cover;
-  background-attachment: fixed;
-  background-position-y: calc(var(--scroll) * -.2);
+  position: relative;
+  overflow: hidden;
+  background: $pink;
+  border-top: 4px solid $ink;
+  border-bottom: 4px solid $ink;
 }
 
-a {
-  color: white;
-  text-decoration: underline;
-  &:hover {
-    text-decoration: none;
-  }
+.bio_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
 }
 
-.members {
-  list-style: none;
-  margin: 2rem 0 4rem;
-  padding: 0;
+.bio {
+  position: relative;
+  @include section-inner;
+  @include section-padding;
 
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-
-  li {
-    margin: 0;
-    padding: 0;
-    text-align: center;
-    cursor: pointer;
-    &:nth-child(2) {
-      transform: translateY(-20px);
-    }
-    &:nth-child(3) {
-      transform: translateY(30px);
-    }
-  }
-  img {
-    max-width: 100%;
-    width: 200px;
-    filter: grayscale(60%);
-  }
-  h3, p {
+  h2 {
+    @include outlined-title(clamp(2px, 0.3vw, 4px));
+    margin: 0 0 clamp(24px, 3vw, 40px);
+    font-size: clamp(38px, 6vw, 76px);
     line-height: 1;
-    margin: 0;
-  }
-  h3 {
-    margin-bottom: 6px;
-  }
-  h3 small {
-    display: block;
-    font-size: 0.8em;
-    @media screen and (min-width: 600px) {
-      font-size: 1em;
-    }
-  }
-  p {
-    font-size: 0.9em;
-    @media screen and (min-width: 600px) {
-      font-size: 1em;
-    }
-
+    color: $cream;
   }
 }
 
-.container {
-  max-width: 704px;
-  text-align: justify;
+.bio_text {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  p {
+    margin: 0;
+    font-size: clamp(17px, 1.7vw, 20px);
+    line-height: 1.65;
+    color: $cream;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+}
+
+.bio_text .bio_born {
+  @include outlined-title(clamp(2px, 0.25vw, 3px));
+  margin-top: 8px;
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.15;
+  color: $amber;
 }

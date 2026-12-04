@@ -1,4 +1,8 @@
 @if (albumId === 'cupids-bow') {
-  <iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay"
-          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1970769612&color=%23545044&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
+  <header class="player_head">
+    <div class="player_title">Cupid's bow — full album</div>
+    <button type="button" class="player_close" aria-label="Close player" (click)="close()">✕</button>
+  </header>
+  <iframe title="Cupid's bow preview player" width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/1970769612&color=%23FF6A13&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
 }

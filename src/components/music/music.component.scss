@@ -1,24 +1,213 @@
+@use "../../theme/variables" as *;
+
 :host {
-  background: #393652;
   display: block;
-  padding: 2rem 0;
-}
-h2 {
-    color: #FFFFFFCC;
+  background: $cream;
+  @include section-padding;
 }
 
-.container {
-  max-width: 1000px;
+.music {
+  @include section-inner;
+  scroll-margin-top: 60px;
 }
 
-.albums {
-  display: grid;
-  gap: 2rem;
-  grid-template-columns: 1fr;
-  padding: 0;
-  list-style: none;
-  @media screen and (min-width: 768px) {
-    grid-template-columns: 1fr 1fr;
+.music_title {
+  @include outlined-title(clamp(2px, 0.35vw, 4.5px));
+  margin: 0 0 clamp(28px, 4vw, 46px);
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 1;
+  color: $orange;
+}
+
+.music_album-head {
+  margin-bottom: clamp(24px, 3.5vw, 44px);
+
+  h3 {
+    @include outlined-title(clamp(2px, 0.3vw, 4px));
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 0.98;
+    color: $pink;
   }
 }
 
+.music_eyebrow {
+  @include eyebrow;
+  margin-top: 10px;
+  color: $teal;
+}
+
+.music_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: clamp(26px, 4vw, 54px);
+  align-items: start;
+}
+
+.music_col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.music_cover {
+  padding: clamp(12px, 1.6vw, 18px);
+  background: $green;
+  border: 4px solid $ink;
+  border-radius: 24px;
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 4px solid $ink;
+  }
+}
+
+.music_label {
+  @include eyebrow;
+  letter-spacing: 0.28em;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.music_play {
+  @include pill($pink);
+  cursor: pointer;
+  width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: $body-font;
+  font-size: 15px;
+  color: $cream;
+
+  &:hover {
+    background: $orange;
+  }
+}
+
+.music_play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: $cream;
+  color: $pink;
+  font-size: 13px;
+  padding-left: 2px;
+  box-sizing: border-box;
+}
+
+.music_links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+  gap: 10px;
+
+  a {
+    @include pill;
+    gap: 12px;
+    height: 54px;
+    padding: 0 16px;
+    font-size: 14px;
+
+    &:hover {
+      background: $amber;
+      color: $ink;
+    }
+  }
+}
+
+.music_link-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+
+  img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+}
+
+.music_teaser {
+  background: $amber;
+  border: 4px solid $ink;
+  border-radius: 24px;
+  padding: clamp(20px, 2.5vw, 28px);
+}
+
+.music_teaser-title {
+  font-family: $title-font;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.1;
+}
+
+.music_teaser-text {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.music_tracklist {
+  border: 4px solid $ink;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px clamp(16px, 2vw, 22px);
+    border-bottom: 1px solid rgba(23, 20, 15, 0.13);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #FFE9B0;
+    }
+  }
+}
+
+.music_tracklist-head {
+  background: $orange;
+  color: $cream;
+  font-family: $title-font;
+  font-size: clamp(16px, 1.7vw, 20px);
+  letter-spacing: 0.14em;
+  padding: 12px clamp(16px, 2vw, 22px);
+  border-bottom: 4px solid $ink;
+}
+
+.music_track-no {
+  font-family: $title-font;
+  font-size: 15px;
+  color: $teal;
+  min-width: 26px;
+}
+
+.music_track-title {
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 600;
+}

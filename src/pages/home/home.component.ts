@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import {AboutComponent} from "../../components/about/about.component";
+import {BandComponent} from "../../components/band/band.component";
 import {ContactComponent} from "../../components/contact/contact.component";
+import {CreditsComponent} from "../../components/credits/credits.component";
 import {MusicComponent} from "../../components/music/music.component";
-import {NewsComponent} from "../../components/news/news.component";
+import {NavComponent} from "../../components/nav/nav.component";
 import {SplashComponent} from "../../components/splash/splash.component";
 
 @Component({
@@ -10,14 +12,15 @@ import {SplashComponent} from "../../components/splash/splash.component";
   standalone: true,
   imports: [
     AboutComponent,
+    BandComponent,
     ContactComponent,
+    CreditsComponent,
     MusicComponent,
-    NewsComponent,
-    SplashComponent
+    NavComponent,
+    SplashComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-
 }

@@ -66,6 +66,60 @@ button {
   }
 }
 
+.tracks {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #e4e4e4;
+
+    &.soon {
+      color: #9a9a9a;
+    }
+  }
+}
+
+.track-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.track-soon {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.track-links {
+  display: inline-flex;
+  gap: 2px;
+
+  a {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 5px;
+
+    &:hover {
+      background: #DEDEDE;
+    }
+  }
+
+  img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 0;
+  }
+}
+
 [tooltip]{
   position:relative;
 }

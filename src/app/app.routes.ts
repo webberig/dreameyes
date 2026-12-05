@@ -1,6 +1,6 @@
 import {Routes} from '@angular/router';
 import {HomeComponent} from "../pages/home/home.component";
-import {CupidsbowComponent} from "../pages/cupidsbow/cupidsbow.component";
+import {ReleasePageComponent} from "../pages/release/release.component";
 
 export const routes: Routes = [
   {
@@ -9,6 +9,14 @@ export const routes: Routes = [
   },
   {
     path: "cupids-bow",
-    component: CupidsbowComponent
-  }
+    component: ReleasePageComponent,
+    title: "Cupid's bow — Dream Eyes",
+    data: {releaseId: 'cupids-bow'},
+  },
+  {
+    path: "inner-light",
+    component: ReleasePageComponent,
+    title: "Inner Light — Dream Eyes",
+    data: {releaseId: 'inner-light'},
+  },
 ];

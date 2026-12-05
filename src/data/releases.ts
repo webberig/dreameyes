@@ -47,6 +47,7 @@ const innerLight: Release = {
       title: 'Surprise',
       links: [
         {name: 'Spotify', icon: ICONS.spotify, url: 'https://open.spotify.com/track/6cbhCdfJTglzsyryLBw2ou'},
+        {name: 'Apple Music', icon: ICONS.appleMusic, url: 'https://music.apple.com/us/album/surprise-single/6842896172'},
         {name: 'Amazon Music', icon: ICONS.amazonMusic, url: 'https://music.amazon.com/albums/B0HTQ5ZZYT?trackAsin=B0HTPNVGNT'},
         {name: 'Tidal', icon: ICONS.tidal, url: 'https://listen.tidal.com/track/584631201'},
       ],
